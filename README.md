@@ -1,6 +1,6 @@
 # Mesa Grande · SESFA — Sistema de Acompanhamento Familiar
 
-Projeto Web (PI) desenvolvido para os **TDE 3 e 4**, com **Vue 3**, **Vue Router**, **Vite**, **JavaScript** e **Tailwind CSS**. O sistema apoia o cadastro e o acompanhamento de famílias atendidas pela Sociedade de Educação e Saúde à Família (Mesa Grande).
+Projeto Web (PI) desenvolvido, com **Vue 3**, **Vue Router**, **Vite**, **JavaScript** e **Tailwind CSS**. O sistema apoia o cadastro e o acompanhamento de famílias atendidas pela Sociedade de Educação e Saúde à Família (Mesa Grande).
 
 🔗 **Aplicação publicada:** https://edgar-diniz.github.io/Mesa-grande/
 
