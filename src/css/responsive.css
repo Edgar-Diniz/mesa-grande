@@ -1,0 +1,133 @@
+/* Responsividade do sistema interno e do login (o site público tem as suas regras em public.css).
+   Pontos de quebra: 1100px (notebook pequeno), 900px (tablet: menu vira gaveta), 640px (celular), 380px (celular estreito). */
+
+img { max-width: 100%; }
+
+/* Botão do menu e fundo escuro: só aparecem quando a barra lateral vira gaveta */
+.header-left { display: flex; min-width: 0; align-items: center; gap: 10px; }
+.menu-toggle { display: none; width: 38px; height: 38px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid #d6e2eb; border-radius: 6px; color: #2c557b; background: #fff; font-size: 20px; line-height: 1; }
+.scrim { display: none; }
+
+/* ---------- Notebook pequeno e tablet em paisagem ---------- */
+@media (max-width: 1100px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-columns,
+  .two-columns,
+  .members-columns,
+  .profile-columns,
+  .form-layout { grid-template-columns: minmax(0, 1fr); }
+  .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .side-notes { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+
+/* ---------- Tablet e celular: menu lateral vira gaveta ---------- */
+@media (max-width: 900px) {
+  .app-shell, .login-page { min-width: 0; }
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 30;
+    width: min(280px, 85vw); height: 100vh; height: 100dvh; overflow-y: auto;
+    transform: translateX(-100%); visibility: hidden;
+    transition: transform .22s ease, visibility 0s linear .22s;
+  }
+  .sidebar.open { transform: none; visibility: visible; box-shadow: 8px 0 30px #142b4040; transition: transform .22s ease; }
+  .scrim { position: fixed; inset: 0; z-index: 25; display: block; border: 0; background: #142b4080; }
+  .menu-toggle { display: inline-flex; }
+
+  .app-header { padding: 0 14px; }
+  .breadcrumbs { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .view { padding: 16px 14px 12px; }
+  .app-footer { padding: 0 14px 12px; }
+
+  /* Login em uma coluna */
+  .login-page { grid-template-columns: minmax(0, 1fr); }
+  .login-intro { min-height: 0; gap: 22px; padding: 28px 20px; }
+  .intro-decoration, .login-intro::after { display: none; }
+  .intro-copy { max-width: none; }
+  .intro-benefits { flex-wrap: wrap; margin-bottom: 20px; }
+  .login-area { min-height: 0; }
+  .login-center { padding: 28px 16px; }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .account-area .demo-badge,
+  .account-area > span:last-of-type { display: none; }
+
+  .page-heading { flex-wrap: wrap; align-items: flex-start; }
+  .page-heading h1 { font-size: 20px; }
+  .page-heading > div:last-child:not(:first-child) { width: 100%; flex-wrap: wrap; }
+  .page-heading > div:last-child:not(:first-child) .button { flex: 1 1 150px; }
+
+  .period-bar { flex-wrap: wrap; }
+  .period-bar > div, .period-bar label { flex: 1 1 100%; }
+  .period-bar select { width: 100%; min-width: 0; }
+
+  .stat-card > strong { font-size: 21px; }
+  .chart { gap: 6px; padding: 8px 4px 0; }
+  .bar-column small { font-size: 10px; }
+
+  .filter-grid, .form-grid, .details-grid { grid-template-columns: minmax(0, 1fr); }
+  .span-two { grid-column: auto; }
+  .filter-actions { flex-wrap: wrap; }
+  .filter-actions .button { flex: 1 1 100%; }
+
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .member-edit { grid-template-columns: minmax(0, 1fr); }
+  .member-edit .text-button { justify-self: start; }
+
+  .form-actions { flex-wrap: wrap; }
+  .form-actions .button { flex: 1 1 100%; white-space: normal; }
+  .button { white-space: normal; text-align: center; }
+  .quick-panel > .button { display: flex; width: 100%; margin: 6px 0 0; }
+
+  .family-banner { flex-wrap: wrap; }
+  .family-banner > div { flex: 1 1 180px; }
+  .table-title { flex-wrap: wrap; gap: 6px; }
+  .pagination { flex-wrap: wrap; justify-content: center; }
+  .pagination > span:first-child { width: 100%; margin: 0 0 4px; text-align: center; }
+  .activity-row { flex-wrap: wrap; }
+  .activity-row > .text-button { margin-left: 31px; }
+  .member-row { flex-wrap: wrap; }
+
+  .login-card { padding: 26px 18px 22px; }
+  .login-topbar { flex-wrap: wrap; gap: 4px 12px; padding: 10px 16px; }
+  .login-card h2 { font-size: 20px; }
+}
+
+@media (max-width: 1100px) {
+  .chart-panel, .quick-panel { min-height: 0; }
+}
+
+@media (max-width: 380px) {
+  .stats-grid { grid-template-columns: minmax(0, 1fr); }
+  .side-notes { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Toque: alvos maiores e campos sem zoom automático no iPhone ---------- */
+@media (max-width: 900px), (pointer: coarse) {
+  .button { min-height: 40px; }
+  .field input, .field select, .field textarea, .period-bar select { min-height: 42px; font-size: 16px; }
+  .main-nav button { min-height: 42px; font-size: 14px; }
+  .text-button { padding: 8px 8px; }
+  td .text-button { padding: 6px 6px; }
+  .pagination button { padding: 8px 12px; }
+  .steps button { min-height: 40px; }
+  .role-dots span { padding: 6px 4px; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+}
+
+/* Respeita quem prefere menos animação */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar { transition: none; }
+}
+
+/* ---------- Acessibilidade ---------- */
+.skip-link { position: absolute; top: 8px; left: 8px; z-index: 100; padding: 10px 14px; border: 0; border-radius: 6px; color: #fff; background: #20466b; font-weight: 600; transform: translateY(-200%); }
+.skip-link:focus { transform: none; outline: 3px solid #ed8735; outline-offset: 2px; }
+#conteudo:focus { outline: none; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible,
+.period-bar select:focus-visible, .pagination button:focus-visible, .text-button:focus-visible,
+.menu-toggle:focus-visible, .steps button:focus-visible, .main-nav button:focus-visible { outline: 3px solid #ed8735; outline-offset: 2px; }
+.role-dots span:focus-visible { outline: 3px solid #ed8735; outline-offset: 2px; }

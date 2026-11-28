@@ -1,0 +1,9 @@
+/* Tailwind CSS v4 sem o "preflight" (reset): o visual existente (global.css e public.css) já tem o seu próprio reset.
+   As classes utilitárias do Tailwind ficam disponíveis para os componentes novos. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./css/global.css";
+@import "./css/public.css";
+@import "./css/responsive.css";

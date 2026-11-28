@@ -1,0 +1,500 @@
+/* ==========================================================
+   Site público MESA_GRANDE
+   Correções: tamanhos de fonte legíveis, contraste dos textos
+   claros, foco visível pelo teclado, botão da página Contato
+   e layout responsivo (tablet e celular).
+   ========================================================== */
+
+.public-site {
+  min-height: 100vh;
+  padding: 0 18px;
+  color: #284763;
+  background: #f3f7fa;
+}
+
+/* Largura inclui padding e borda (evita rolagem horizontal) */
+.public-site,
+.public-site *,
+.public-site *::before,
+.public-site *::after {
+  box-sizing: border-box;
+}
+
+.public-site button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Foco visível para quem navega pelo teclado */
+.public-site button:focus-visible,
+.public-site a:focus-visible {
+  outline: 3px solid #ed8735;
+  outline-offset: 2px;
+}
+
+.public-header,
+.public-hero,
+.public-content,
+.public-footer {
+  width: min(100%, 1240px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.public-header {
+  display: flex;
+  min-height: 108px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px;
+  background: #b2d3e1;
+}
+
+.public-brand {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.public-header .brand-logo {
+  width: 96px;
+}
+
+.public-header nav {
+  display: flex;
+  align-items: stretch;
+  gap: 30px;
+  height: 108px;
+}
+
+.public-header nav button {
+  position: relative;
+  padding: 0 2px;
+  border: 0;
+  color: #254560;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.public-header nav button:hover::after,
+.public-header nav button:focus-visible::after,
+.public-header nav button.is-current::after {
+  position: absolute;
+  right: 0;
+  bottom: 11px;
+  left: 0;
+  height: 3px;
+  background: #315d82;
+  content: "";
+}
+
+.public-hero {
+  display: grid;
+  min-height: 120px;
+  align-content: center;
+  justify-items: center;
+  padding: 20px 24px;
+  background: linear-gradient(110deg, #d9edf4, #eaf5f8 55%, #d7ecf3);
+  text-align: center;
+}
+
+.public-hero h1 {
+  margin: 0;
+  color: #28547b;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  font-size: 28px;
+  font-weight: 750;
+}
+
+.public-hero p {
+  margin: 8px 0 0;
+  color: #4f6e85;
+  font-size: 15px;
+}
+
+.public-content {
+  padding: 28px 48px 32px;
+}
+
+.public-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+}
+
+.public-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #dce7ed;
+  border-top: 4px solid #315d82;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 5px 13px #264e6b12;
+}
+
+.public-card-blue { border-top-color: #315d82; }
+.public-card-orange { border-top-color: #ed8735; }
+.public-card-green { border-top-color: #4aab57; }
+
+.public-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e3ebf0;
+  color: #284b6a;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.public-card h2 span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: #315f85;
+  background: #eaf2f7;
+  font-size: 16px;
+}
+
+.public-card-orange h2 span { color: #c86a1f; background: #fff1e5; }
+.public-card-green h2 span { color: #3a8a45; background: #eaf6eb; }
+
+.schedule-row {
+  display: grid;
+  min-height: 52px;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #eef5f9;
+}
+
+.schedule-row>b {
+  padding: 6px;
+  border-radius: 4px;
+  color: white;
+  background: #315d82;
+  font-size: 13px;
+  text-align: center;
+}
+
+.schedule-row>span,
+.schedule-row small {
+  display: block;
+}
+
+.schedule-row>span { color: #38536b; font-size: 14px; font-weight: 600; }
+.schedule-row small { margin-top: 3px; color: #566d80; font-size: 13px; font-weight: 400; }
+.card-note { margin: 12px 0 0; color: #5f7283; font-size: 13px; line-height: 1.5; }
+
+.resource-row {
+  display: grid;
+  min-height: 62px;
+  align-content: center;
+  gap: 6px;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid #f4dfcf;
+  border-radius: 6px;
+  background: #fffaf6;
+}
+
+.resource-row b {
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: white;
+  background: #c4621a;
+  font-size: 12px;
+}
+
+.resource-row span { color: #56646f; font-size: 14px; }
+
+.contact-row {
+  display: grid;
+  min-height: 58px;
+  align-content: center;
+  gap: 4px;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid #d9ecd9;
+  border-radius: 6px;
+  background: #f1f9f1;
+}
+
+.contact-row b { color: #3f6b44; font-size: 12px; }
+.contact-row span { color: #2f4f37; font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+.contact-row small { display: block; margin-top: 3px; color: #557058; font-size: 13px; font-weight: 400; }
+
+.public-access {
+  display: flex;
+  min-height: 80px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 16px 22px;
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(110deg, #21476d, #2d5a82);
+}
+
+.public-access-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #ffffff3b;
+  border-radius: 50%;
+  color: #e4f1f7;
+  background: #ffffff16;
+  font-size: 21px;
+}
+
+.public-access>div { flex: 1; }
+.public-access>div b { font-size: 16px; }
+.public-access>div p { margin: 4px 0 0; color: #ffffffd9; font-size: 13px; line-height: 1.5; }
+
+/* Botões brancos sobre fundo azul-escuro */
+.public-access>button,
+.projects-cta button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 5px;
+  color: #23496b;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.public-access>button:hover,
+.projects-cta button:hover { background: #e9f2f7; }
+
+/* Botão azul-escuro sobre cartões brancos (páginas Sobre e Contato).
+   Antes era branco sobre branco na página Contato. */
+.public-dark-button {
+  min-height: 40px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: #28547b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.public-dark-button:hover { background: #1d4163; }
+
+.public-footer {
+  display: grid;
+  min-height: 100px;
+  align-content: center;
+  justify-items: center;
+  margin-bottom: 0;
+  padding: 18px;
+  color: #fff;
+  background: #203f60;
+  text-align: center;
+}
+
+.public-footer b { font-size: 14px; font-weight: 600; }
+.public-footer p { margin: 6px 0; color: #ffffffd0; font-size: 13px; }
+.public-footer>span { margin-top: 6px; padding-top: 8px; border-top: 1px solid #ffffff25; color: #ffffffb8; font-size: 12px; }
+
+.public-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 24px;
+  overflow: hidden;
+  border: 1px solid #e4edf2;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px #264e6b0d;
+}
+
+.public-metrics>div {
+  display: grid;
+  min-height: 76px;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-right: 1px solid #e6edf2;
+  text-align: center;
+}
+
+.public-metrics>div:last-child { border-right: 0; }
+.public-metrics b { color: #2b557d; font-size: 22px; }
+.public-metrics span { color: #5c6f80; font-size: 13px; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.05fr;
+  align-items: stretch;
+  gap: 24px;
+}
+
+.about-grid .public-card { min-height: 235px; }
+.about-grid .public-card>p { color: #4c6274; font-size: 14px; line-height: 1.7; }
+.public-text-link { margin-top: 6px; padding: 0; border: 0; color: #315d82; background: transparent; font-size: 14px; text-decoration: underline; }
+.about-grid blockquote { margin: 8px 0 12px; padding: 14px; border-left: 3px solid #315d82; border-radius: 3px; color: #455e72; background: #eef5f8; font-size: 14px; line-height: 1.65; }
+.municipality-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.municipality-tags span { padding: 6px 12px; border-radius: 14px; color: #3b5a73; background: #e9f2f6; font-size: 13px; }
+.board-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 10px; }
+.board-grid>div { display: grid; gap: 3px; padding-bottom: 8px; border-bottom: 1px solid #edf1f4; }
+.board-grid b { color: #3d5870; font-size: 13px; }
+.board-grid span { color: #66788a; font-size: 12px; }
+.about-grid+.public-access { margin-top: 24px; }
+
+.projects-content { padding-top: 24px; }
+
+.initiative-search {
+  display: flex;
+  min-height: 52px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+  padding: 8px 12px;
+  border: 1px solid #dce7ee;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.initiative-search>label {
+  display: flex;
+  width: min(100%, 320px);
+  height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #c9d8e2;
+  border-radius: 6px;
+  color: #4f6b82;
+}
+
+/* O input não tem contorno próprio; o destaque de foco fica no rótulo */
+.initiative-search>label:focus-within {
+  border-color: #315d82;
+  box-shadow: 0 0 0 3px #315d8233;
+}
+
+.initiative-search>label input { width: 100%; border: 0; outline: 0; color: #36536d; background: transparent; font-size: 14px; }
+.initiative-search>label input::placeholder { color: #6f8191; }
+.initiative-search>div { display: flex; flex-wrap: wrap; gap: 8px; }
+.initiative-search>div button { min-width: 72px; min-height: 34px; padding: 0 14px; border: 1px solid #a9c5d6; border-radius: 17px; color: #2f5676; background: #fff; font-size: 13px; }
+.initiative-search>div button.selected { border-color: #315d82; color: #fff; background: #315d82; }
+.results-count { margin-left: auto; color: #5f7283; font-size: 13px; }
+
+.initiative-section { margin: 18px 0 26px; }
+.initiative-section>h2 { margin: 0 0 12px; padding-left: 10px; border-left: 3px solid #ed8735; color: #315674; font-size: 18px; }
+/* Seção "Projetos" com barra azul (o antigo :last-of-type não funcionava,
+   porque a faixa .projects-cta também é uma <section>) */
+.initiative-section:has(.project-card)>h2 { border-left-color: #315d82; }
+.initiative-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.initiative-card { display: flex; min-height: 170px; flex-direction: column; padding: 12px 14px; border: 1px solid #dce7ee; border-top: 3px solid #ed8735; border-radius: 6px; background: white; box-shadow: 0 3px 8px #264e6b0b; }
+.initiative-card.project-card { border-top-color: #315d82; }
+.initiative-meta { display: flex; align-items: center; justify-content: space-between; }
+.initiative-meta span { padding: 3px 9px; border-radius: 10px; color: white; background: #c4621a; font-size: 11px; }
+.project-card .initiative-meta span { background: #315d82; }
+.initiative-meta>b { display: grid; min-width: 40px; min-height: 28px; place-items: center; border-radius: 4px; color: #2a4f6b; background: #b4d7e5; font-size: 12px; }
+.initiative-card h3 { margin: 10px 0 6px; color: #294d6c; font-size: 15px; }
+.initiative-card p { margin: 0 0 10px; color: #56697a; font-size: 13px; line-height: 1.5; }
+.initiative-card>button { width: fit-content; margin-top: auto; padding: 4px 0; border: 0; color: #315d82; background: transparent; font-size: 13px; text-decoration: underline; }
+.public-empty { padding: 34px; border: 1px solid #dce7ee; border-radius: 6px; color: #56697a; background: white; font-size: 15px; text-align: center; }
+
+.projects-cta { margin-top: 24px; padding: 24px 26px; border-radius: 8px; color: #fff; background: linear-gradient(110deg, #21476d, #2d5a82); }
+.projects-cta h2 { margin: 0; font-size: 20px; }
+.projects-cta p { margin: 8px 0 14px; color: #ffffffd9; font-size: 14px; }
+
+.contact-content { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; min-height: 390px; align-content: start; padding-top: 30px; }
+.contact-content .public-card { min-height: 230px; }
+.contact-content .public-card>p { color: #4c6274; font-size: 14px; line-height: 1.7; }
+.public-link-button { display: inline-flex; align-items: center; text-decoration: none; }
+
+@media (min-width: 1280px) {
+  .public-content { padding-right: 58px; padding-left: 58px; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .public-content { padding: 24px 24px 28px; }
+  .public-header nav { gap: 22px; }
+  .public-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-grid .public-card-green { grid-column: 1 / -1; }
+  .initiative-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 760px) {
+  .public-site { padding: 0; }
+
+  .public-header {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px 16px 0;
+  }
+
+  .public-header .brand-logo { width: 80px; }
+
+  .public-header nav {
+    height: 48px;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .public-header nav::-webkit-scrollbar { display: none; }
+  .public-header nav button:hover::after,
+  .public-header nav button:focus-visible::after,
+  .public-header nav button.is-current::after { bottom: 6px; }
+
+  .public-hero { min-height: 0; padding: 20px 16px; }
+  .public-hero h1 { font-size: 24px; }
+
+  .public-content { padding: 20px 16px 24px; }
+
+  .public-info-grid,
+  .about-grid,
+  .contact-content { grid-template-columns: 1fr; gap: 16px; }
+
+  .about-grid .public-card,
+  .contact-content .public-card { min-height: 0; }
+
+  .contact-content { min-height: 0; padding-top: 20px; }
+
+  .public-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .public-metrics>div:nth-child(2) { border-right: 0; }
+  .public-metrics>div:nth-child(-n+2) { border-bottom: 1px solid #e6edf2; }
+
+  .public-access { flex-direction: column; align-items: flex-start; }
+  .public-access>button { width: 100%; }
+
+  .initiative-search>label { width: 100%; }
+  .results-count { width: 100%; margin-left: 0; }
+  .initiative-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  .public-footer { padding: 18px 16px; }
+}
+
+@media (max-width: 480px) {
+  .initiative-grid { grid-template-columns: 1fr; }
+  .initiative-card { min-height: 0; }
+  .board-grid { grid-template-columns: 1fr; }
+  .schedule-row { grid-template-columns: 78px 1fr; }
+}
